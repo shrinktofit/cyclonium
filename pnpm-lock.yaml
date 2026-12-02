@@ -90,6 +90,9 @@ importers:
       '@cyclonium/cc-extension-utils':
         specifier: workspace:^
         version: link:../cc-extension-utils
+      '@volixworks/editor-sdk':
+        specifier: 0.0.4
+        version: 0.0.4
       fs-extra:
         specifier: ^11.3.0
         version: 11.3.0
@@ -127,9 +130,6 @@ importers:
       '@vitejs/plugin-vue':
         specifier: ^5.2.1
         version: 5.2.4(vite@7.3.2(@types/node@18.19.121)(jiti@2.6.1)(yaml@2.8.0))(vue@3.5.18(typescript@6.0.2))
-      '@volixworks/editor-sdk':
-        specifier: 0.0.4
-        version: 0.0.4
       primevue:
         specifier: ^4.3.1
         version: 4.3.6(vue@3.5.18(typescript@6.0.2))
