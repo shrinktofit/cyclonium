@@ -7,7 +7,7 @@
     "directory": "packages/cc-extension-cyclo"
   },
   "extensionName": "cc-extension-cyclo",
-  "version": "0.0.102",
+  "version": "0.0.103",
   "type": "module",
   "package_version": 2,
   "editor": ">=3.8.5",
@@ -28,6 +28,9 @@
     "extensionName": "cc-extension-cyclo",
     "hookScript": "./dist/hooks.cjs"
   },
+  "exm": {
+    "registry": "http://exm.bluesquall.local/"
+  },
   "scripts": {
     "prepublishOnly": "node --run build",
     "build": "vite build",
@@ -47,6 +50,7 @@
   },
   "dependencies": {
     "@cyclonium/cc-extension-utils": "workspace:^",
+    "@volixworks/editor-sdk": "0.0.5",
     "fs-extra": "^11.3.0",
     "vue": "^3.5.13",
     "winston": "^3.17.0",

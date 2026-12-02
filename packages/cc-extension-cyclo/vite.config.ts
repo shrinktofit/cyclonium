@@ -23,6 +23,7 @@ export default defineConfig({
       external: [
         ...builtinModules,
         /^node:.*/,
+        /^@volixworks\/editor-sdk\//,
         'fs-extra',
         'winston',
         'yaml',

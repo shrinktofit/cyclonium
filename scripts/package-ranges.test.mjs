@@ -142,7 +142,7 @@ describe('published workspace dependency ranges', () => {
       }
     }
     const editor = releasedByName.get('@cyclonium/editor');
-    const installed = spawn.sync('pnpm', ['install', '--frozen-lockfile', '--offline', '--ignore-scripts'], {
+    const installed = spawn.sync('pnpm', ['--filter', '!cc-extension-cyclo', 'install', '--frozen-lockfile', '--offline', '--ignore-scripts'], {
       cwd: fixture,
       windowsHide: true,
       encoding: 'utf8',
