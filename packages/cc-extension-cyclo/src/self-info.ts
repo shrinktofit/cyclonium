@@ -16,3 +16,7 @@ export const selfPackageName = selfPackageJson.name;
 export const selfExtensionName = selfPackageJson.extensionName ?? selfPackageName;
 
 export const selfPackagePath = resolve(__dirname, '..');
+
+export const selfMeta = {
+  extensionId: 'tech.bsgames.cyclo',
+};
