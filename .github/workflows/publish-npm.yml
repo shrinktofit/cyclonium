@@ -27,10 +27,10 @@ jobs:
           package-manager-cache: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm --filter '!cc-extension-cyclo' install --frozen-lockfile
 
-      - name: Build workspace
-        run: node --run build
+      - name: Build public packages
+        run: node --run build -- --filter='!cc-extension-cyclo'
 
       - name: Create version pull request or publish
         id: changesets

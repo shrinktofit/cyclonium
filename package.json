@@ -14,8 +14,8 @@
     "clean:ours": "git clean -xdi --exclude=**/node_modules/",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "node --run build && changeset publish",
-    "publish:extension-cyclo": "exm publish cc-extension-cyclo"
+    "release": "node --run build -- --filter=!cc-extension-cyclo && changeset publish",
+    "publish:extension-cyclo": "node --run build -- --filter=cc-extension-cyclo... && exm publish cc-extension-cyclo"
   },
   "lint-staged": {
     "*.{cjs,cts,js,jsx,mjs,mts,ts,tsx,vue}": "eslint --max-warnings=0"
