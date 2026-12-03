@@ -10,3 +10,5 @@ catalog:
   '@cocos/creator-types': '^3.8.6'
   '@vitest/browser-playwright': '^4.1.5'
   'playwright': '^1.59.1'
+allowBuilds:
+  esbuild: true
