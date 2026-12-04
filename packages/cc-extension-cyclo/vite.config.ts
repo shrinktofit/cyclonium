@@ -2,7 +2,6 @@ import { defineConfig, Plugin } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { builtinModules } from 'node:module';
 import { join } from 'node:path';
-import useEditorModules from '@cyclonium/cc-extension-utils/vite-plugins/use-editor-modules';
 import { contributionModules } from '@cyclonium/cc-extension-utils/vite-plugins/contribution-modules';
 
 export default defineConfig({
@@ -23,6 +22,7 @@ export default defineConfig({
       external: [
         ...builtinModules,
         /^node:.*/,
+        'cc',
         /^@volixworks\/editor-sdk\//,
         'fs-extra',
         'winston',
@@ -45,7 +45,6 @@ export default defineConfig({
         },
       },
     }),
-    useEditorModules(),
     styleLocation(),
     contributionModules({
       sourceRoot: join(import.meta.dirname, 'src'),
