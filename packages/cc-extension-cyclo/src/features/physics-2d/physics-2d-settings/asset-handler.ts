@@ -1,4 +1,3 @@
-import { Asset, VirtualAsset } from '@editor/asset-db';
 import YAML from 'yaml';
 import { outputFile, readFile } from 'fs-extra';
 import { logger } from '../../../logger.js';
@@ -39,7 +38,7 @@ export default defineAssetHandler({
     },
   },
 
-  open(_asset: Asset): Promise<boolean> {
+  open(): Promise<boolean> {
     return Promise.resolve(false);
   },
 
@@ -48,20 +47,24 @@ export default defineAssetHandler({
 
     migrations: [],
 
-    before(_asset: Asset): Promise<boolean> {
+    before(): Promise<boolean> {
       logger.debug(`[CycloPhysics2DSettingsHandler] before`);
       return Promise.resolve(true);
     },
 
-    after(_asset: Asset): Promise<boolean> {
+    after(): Promise<boolean> {
       logger.debug(`[CycloPhysics2DSettingsHandler] after`);
       return Promise.resolve(true);
     },
 
-    async import(asset: Asset | VirtualAsset) {
+    async import(asset: {
+      readonly source: string;
+      readonly parent: object | null;
+      saveToLibrary(extension: string, data: string): Promise<void>;
+    }) {
       logger.debug(`[CycloPhysics2DSettingsHandler] import`);
-      if (!(asset instanceof Asset)) {
-        throw new Error('asset must be instance of Asset');
+      if (asset.parent) {
+        throw new Error('Cyclo physics settings importer only supports source assets.');
       }
       const fileContent = await readFile(asset.source, 'utf-8');
       const fileContentParsed = YAML.parse(fileContent);
