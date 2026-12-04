@@ -69,7 +69,7 @@ export default defineAssetHandler({
       const fileContent = await readFile(asset.source, 'utf-8');
       const fileContentParsed = YAML.parse(fileContent);
       const cc = await import('cc');
-      const Physics2DSettings = cc.js.getClassByName('cyclo.Physics2DSettings') as typeof import('@cyclonium/physics-2d').Physics2DSettings | undefined;
+      const Physics2DSettings = cc.js.getClassByName('cyclo.Physics2DSettings') as (new () => object) | undefined;
       if (!Physics2DSettings) {
         throw new Error('Physics2DSettings not found');
       }
@@ -87,7 +87,7 @@ export default defineAssetHandler({
 
 async function getDefaultPhysics2DSettingsFileContent() {
   const cc = await import('cc');
-  const Physics2DSettings = cc.js.getClassByName('cyclo.Physics2DSettings') as typeof import('@cyclonium/physics-2d').Physics2DSettings | undefined;
+  const Physics2DSettings = cc.js.getClassByName('cyclo.Physics2DSettings') as (new () => object) | undefined;
   if (!Physics2DSettings) {
     throw new Error('Physics2DSettings not found');
   }
