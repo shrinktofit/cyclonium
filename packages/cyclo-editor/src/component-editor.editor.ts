@@ -4,7 +4,6 @@ import EventEmitter from 'node:events';
 import { SceneGuiContext } from './scene-gui-context.js';
 import { HandleEditorInput } from './handle-editor-input.js';
 import { isSceneEditorEnv } from './cce.js';
-import { globalEditor } from './editor-global.js';
 
 export class ComponentEditor<TTarget extends Component = Component> {
   constructor(target: TTarget) {
@@ -120,7 +119,11 @@ class ComponentEditorSystem extends System {
   override update(_deltaTime: number): void {
     const sceneGuiContext = this._sceneGuiContext;
     sceneGuiContext.startFrame_internal({});
-    const selectedNodes = getSelectedNodes();
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- OMS injects require in the scene host; keep selection reads synchronous and editor-only.
+    const { selection } = require('vortex:editor/selection') as {
+      selection: { get(domain: string): { readonly ids: readonly string[] } };
+    };
+    const selectedNodes = selection.get('node').ids;
     try {
       for (const [component, componentEditor] of this._componentEditors) {
         const node = component.node;
@@ -143,10 +146,6 @@ class ComponentEditorSystem extends System {
   private _handleInput: HandleEditorInput;
   private _sceneGuiContext: SceneGuiContext;
   private _controllerOnDestroy: AbortController;
-}
-
-function getSelectedNodes() {
-  return globalEditor.Selection.getSelected('node');
 }
 
 const handlesRenderRootNodeName = '::handles-render-root::';
