@@ -1,9 +1,5 @@
 declare global {
   namespace Editor {
-    namespace Clipboard {
-      export function write(type: string, text: string): void;
-    }
-
     namespace Project {
       export const path: string;
     }
