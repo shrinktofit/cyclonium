@@ -1,5 +1,11 @@
 # @cyclonium/editor
 
+## 1.0.4
+
+### Patch Changes
+
+- 7fb0aac: Read component editor node selections synchronously from the host's `vortex:editor/selection` binding instead of the retired `Editor.Selection` global.
+
 ## 1.0.3
 
 ### Patch Changes
