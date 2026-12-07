@@ -3,10 +3,6 @@ declare global {
     namespace Project {
       export const path: string;
     }
-
-    namespace Selection {
-      export function getSelected(type: string): string[];
-    }
   }
 }
 
