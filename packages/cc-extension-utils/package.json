@@ -14,9 +14,7 @@
   ],
   "exports": {
     "./vite-plugins/contribution-modules": "./lib/vite-plugins/contribution-modules.js",
-    "./vite-plugins/use-editor-modules": "./lib/vite-plugins/use-editor-modules.js",
     "./extension": "./lib/extension.js",
-    "./require-editor-module": "./lib/require-editor-module.js",
     "./types/*": "./types/*.d.ts"
   },
   "scripts": {
