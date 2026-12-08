@@ -1,5 +1,12 @@
 # @cyclonium/2d
 
+## 4.0.0
+
+### Patch Changes
+
+- Updated dependencies [906da23]
+  - @cyclonium/editor@2.0.0
+
 ## 3.1.2
 
 ### Patch Changes

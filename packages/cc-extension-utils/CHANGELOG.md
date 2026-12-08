@@ -1,5 +1,13 @@
 # @cyclonium/cc-extension-utils
 
+## 0.0.104
+
+### Patch Changes
+
+- 906da23: Remove the retired editor-module loader and Vite plugin. Engine imports are externalized and loaded through the host module resolver.
+
+  Remove the obsolete Editor.Project ambient namespace and unused Editor_legacy export.
+
 ## 0.0.103
 
 ### Patch Changes
