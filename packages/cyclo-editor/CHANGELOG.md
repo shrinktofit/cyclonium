@@ -1,5 +1,13 @@
 # @cyclonium/editor
 
+## 2.0.0
+
+### Major Changes
+
+- 906da23: Remove the retired editor-module loader and Vite plugin. Engine imports are externalized and loaded through the host module resolver.
+
+  Remove the obsolete Editor.Project ambient namespace and unused Editor_legacy export.
+
 ## 1.0.4
 
 ### Patch Changes
