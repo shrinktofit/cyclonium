@@ -18,7 +18,6 @@
     "public",
     "mount"
   ],
-  "main": "./dist/main.cjs",
   "creator": {
     "extensionName": "cc-extension-cyclo",
     "hookScript": "./dist/hooks.cjs"
@@ -26,7 +25,8 @@
   "vortex": {
     "extensionId": "tech.bsgames.cyclo",
     "extensionName": "cc-extension-cyclo",
-    "hookScript": "./dist/hooks.cjs"
+    "hookScript": "./dist/hooks.cjs",
+    "main": "./dist/main.cjs"
   },
   "exm": {
     "registry": "http://exm.bluesquall.local/"
