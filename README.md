@@ -2,7 +2,9 @@
 
 ## Public packages and the Vortex extension
 
-The GitHub workflows build and publish the public npm workspace packages. Their dependency installation and release fixture exclude the private `cc-extension-cyclo` package, whose runtime SDK is distributed through the internal registry. The pull request workflow still lints all changed source files and verifies the published workspace dependency ranges.
+The GitHub workflows build and publish the public npm workspace packages. Their dependency installation and builds exclude the private `cc-extension-cyclo` package, whose runtime SDK is distributed through the internal registry. The pull request workflow still lints all changed source files and verifies the published workspace dependency ranges.
+
+Use `node --run version-packages` to apply changesets locally. This is the same script the release workflow runs. After Changesets updates package versions, it copies the `cc-extension-cyclo` version into `volix.extension.json` using only local files. The pull request checks verify this step without installing the private SDK.
 
 The private extension is validated and published in an environment configured to consume `@volixworks/editor-sdk` from `http://npm.bluesquall.local/` and publish extensions to `http://exm.bluesquall.local/`. Registry credentials belong in the local npm configuration. They are not stored in this repository.
 

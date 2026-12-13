@@ -1,11 +1,19 @@
 import { logger } from './logger.js';
-import { selfExtensionName } from './self-info.js';
+import { selfMetadata } from './self-info.js';
 
-export default function () {
-  logger.debug(`${selfExtensionName} loaded`);
+function activate() {
+  logger.debug(`${selfMetadata.title} loaded`);
   return {
     deactivate() {
-      logger.debug(`${selfExtensionName} unloaded`);
+      logger.debug(`${selfMetadata.title} unloaded`);
     },
   };
 }
+
+export default {
+  activate,
+  creator: {
+    extensionName: 'cc-extension-cyclo',
+    hookScript: './dist/hooks.cjs',
+  },
+};

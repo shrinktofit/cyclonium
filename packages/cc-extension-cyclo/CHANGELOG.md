@@ -1,5 +1,11 @@
 # cc-extension-cyclo
 
+## 0.0.108
+
+### Patch Changes
+
+- Move Cyclo extension metadata to `volix.extension.json` and keep its version in sync with the package during Changesets releases.
+
 ## 0.0.107
 
 ### Patch Changes
