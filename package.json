@@ -13,7 +13,7 @@
     "test:package-ranges": "node --test scripts/package-ranges.test.mjs",
     "clean:ours": "git clean -xdi --exclude=**/node_modules/",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "node scripts/version-packages.mjs",
     "release": "node --run build -- --filter=!cc-extension-cyclo && changeset publish",
     "publish:extension-cyclo": "node --run build -- --filter=cc-extension-cyclo... && exm publish cc-extension-cyclo"
   },

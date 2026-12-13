@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { join, relative } from 'node:path';
 import process from 'node:process';
 import { after, describe, it } from 'node:test';
@@ -109,29 +108,73 @@ describe('published workspace dependency ranges', () => {
     }
   });
 
-  it('should preserve caret publication after a subsequent Changesets release', () => {
-    /// @case
-    /// Apply a core patch release with the installed Changesets CLI in a throwaway workspace, then pack editor.
-    /// @expect
-    /// Workspace ranges remain workspace:^ and the tarball uses the new core version with a caret.
-    const fixture = join(temporaryDirectory, 'release');
+  const manifestPath = join('packages', 'cc-extension-cyclo', 'volix.extension.json');
+
+  function createReleaseFixture(name) {
+    const fixture = join(temporaryDirectory, name);
     mkdirSync(join(fixture, '.changeset'), { recursive: true });
     cpSync(join(root, 'package.json'), join(fixture, 'package.json'));
+    cpSync(join(root, 'scripts'), join(fixture, 'scripts'), { recursive: true });
     cpSync(join(root, 'pnpm-workspace.yaml'), join(fixture, 'pnpm-workspace.yaml'));
     cpSync(join(root, 'pnpm-lock.yaml'), join(fixture, 'pnpm-lock.yaml'));
     const config = JSON.parse(readFileSync(join(root, '.changeset', 'config.json'), 'utf8'));
     writeFileSync(join(fixture, '.changeset', 'config.json'), JSON.stringify({ ...config, changelog: false }));
-    writeFileSync(join(fixture, '.changeset', 'core-patch.md'), '---\n"@cyclonium/core": patch\n---\n\nTest subsequent publication.\n');
+    writeFileSync(join(fixture, '.changeset', 'patch.md'), '---\n"@cyclonium/core": patch\n"cc-extension-cyclo": patch\n---\n\nTest subsequent publication.\n');
     for (const pkg of packages) {
       const directory = join(fixture, relative(root, pkg.directory));
       mkdirSync(directory, { recursive: true });
       cpSync(join(pkg.directory, 'package.json'), join(directory, 'package.json'));
     }
-    const require = createRequire(import.meta.url);
-    execFileSync(process.execPath, [require.resolve('@changesets/cli/bin.js'), 'version'], { cwd: fixture, stdio: 'pipe' });
+    cpSync(join(root, manifestPath), join(fixture, manifestPath));
+    return fixture;
+  }
+
+  it('should forward snapshot arguments to Changesets and sync the snapshot version', () => {
+    /// @case
+    /// Request a canary snapshot through the same command that normally applies stable patches.
+    /// @expect
+    /// Both the extension package and its manifest must use the requested snapshot tag.
+    const fixture = createReleaseFixture('snapshot');
+    execFileSync(process.execPath, ['--run', 'version-packages', '--', '--snapshot', 'canary'], { cwd: fixture, stdio: 'pipe' });
+    const pkg = JSON.parse(readFileSync(join(fixture, 'packages', 'cc-extension-cyclo', 'package.json'), 'utf8'));
+    assert.match(pkg.version, /-canary-/u);
+    assert.equal(JSON.parse(readFileSync(join(fixture, manifestPath), 'utf8')).version, pkg.version);
+  });
+
+  it('should reject a malformed extension manifest before applying changesets', () => {
+    /// @case
+    /// A release is requested with invalid JSON or an array in place of the extension manifest.
+    /// @expect
+    /// The version command fails without changing packages or consuming the changeset.
+    for (const [name, contents] of [['invalid-json', '{'], ['array', '[]']]) {
+      const fixture = createReleaseFixture(name);
+      const patchPath = join(fixture, '.changeset', 'patch.md');
+      const patch = readFileSync(patchPath, 'utf8');
+      const before = readPackages(fixture);
+      writeFileSync(join(fixture, manifestPath), contents);
+      assert.throws(() => execFileSync(process.execPath, ['--run', 'version-packages'], { cwd: fixture, stdio: 'pipe' }));
+      assert.deepEqual(readPackages(fixture), before);
+      assert.equal(readFileSync(patchPath, 'utf8'), patch);
+      assert.equal(readFileSync(join(fixture, manifestPath), 'utf8'), contents);
+    }
+  });
+
+  it('should preserve published ranges and sync the private manifest when versioning packages', () => {
+    /// @case
+    /// Run version-packages for core and Cyclo patches in a throwaway workspace, then pack editor.
+    /// @expect
+    /// Only the extension version changes in its manifest. Workspace ranges remain workspace:^
+    /// and the editor tarball uses the new core version with a caret.
+    const fixture = createReleaseFixture('release');
+    const originalManifest = JSON.parse(readFileSync(join(fixture, manifestPath), 'utf8'));
+    assert.equal(originalManifest.version, packagesByName.get('cc-extension-cyclo').manifest.version);
+    execFileSync(process.execPath, ['--run', 'version-packages'], { cwd: fixture, stdio: 'pipe' });
     const releasedPackages = readPackages(fixture);
     const releasedByName = new Map(releasedPackages.map((pkg) => [pkg.manifest.name, pkg]));
     assert.notEqual(releasedByName.get('@cyclonium/core').manifest.version, packagesByName.get('@cyclonium/core').manifest.version);
+    const version = releasedByName.get('cc-extension-cyclo').manifest.version;
+    assert.notEqual(version, originalManifest.version);
+    assert.deepEqual(JSON.parse(readFileSync(join(fixture, manifestPath), 'utf8')), { ...originalManifest, version });
     for (const pkg of releasedPackages) {
       for (const field of dependencyFields) {
         for (const [name, range] of Object.entries(pkg.manifest[field] ?? {})) {
