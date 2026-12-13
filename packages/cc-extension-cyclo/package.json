@@ -6,31 +6,19 @@
     "url": "https://github.com/shrinktofit/cyclonium",
     "directory": "packages/cc-extension-cyclo"
   },
-  "extensionName": "cc-extension-cyclo",
   "version": "0.0.107",
   "type": "module",
-  "package_version": 2,
-  "editor": ">=3.8.5",
   "author": "Cyclo Team",
+  "imports": {
+    "#volix.extension.json": "./volix.extension.json"
+  },
   "files": [
+    "volix.extension.json",
     "dist",
     "!dist/**/*.map",
     "public",
     "mount"
   ],
-  "creator": {
-    "extensionName": "cc-extension-cyclo",
-    "hookScript": "./dist/hooks.cjs"
-  },
-  "vortex": {
-    "extensionId": "tech.bsgames.cyclo",
-    "extensionName": "cc-extension-cyclo",
-    "hookScript": "./dist/hooks.cjs",
-    "main": "./dist/main.cjs"
-  },
-  "exm": {
-    "registry": "http://exm.bluesquall.local/"
-  },
   "scripts": {
     "prepublishOnly": "node --run build",
     "build": "vite build",

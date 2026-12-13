@@ -1,0 +1,12 @@
+{
+  "id": "tech.bsgames.cyclo",
+  "name": "cc-extension-cyclo",
+  "version": "0.0.107",
+  "title": "cc-extension-cyclo",
+  "author": "Cyclo Team",
+  "editor": ">=3.8.5",
+  "main": "./dist/main.cjs",
+  "exm": {
+    "registry": "http://exm.bluesquall.local/"
+  }
+}
