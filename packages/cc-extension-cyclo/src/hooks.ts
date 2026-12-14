@@ -1,6 +1,5 @@
 import { assetHandlers } from './contributions/asset-db/asset-handlers.js';
 import { logger } from './logger.js';
-import { inspectorContribution } from './contributions/inspector/contribution.js';
 import { mergeContributions, type ExtensionContributions } from '@cyclonium/cc-extension-utils/extension';
 import assetDBContributionScript from './contributions/asset-db/register.js?contribution-script';
 import sceneContributionScript from './contributions/scene/contribution.js?contribution-script';
@@ -26,7 +25,6 @@ function getContributions(): ExtensionContributions {
         path: 'mount/assets',
       },
     },
-    'inspector': inspectorContribution,
     'scene': {
       script: sceneContributionScript,
     },

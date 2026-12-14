@@ -1,5 +1,11 @@
 # cc-extension-cyclo
 
+## 0.0.109
+
+### Patch Changes
+
+- Register the physics settings renderer through the static `volix.inspector` contribution with an absolute script path.
+
 ## 0.0.108
 
 ### Patch Changes
