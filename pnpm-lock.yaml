@@ -295,8 +295,8 @@ importers:
         specifier: workspace:^
         version: link:../cc-extension-utils
       '@volixworks/editor-sdk':
-        specifier: 0.0.10
-        version: 0.0.10
+        specifier: 0.0.11
+        version: 0.0.11
       fs-extra:
         specifier: ^11.3.0
         version: 11.3.0
@@ -1581,8 +1581,8 @@ packages:
   '@volar/typescript@2.4.28':
     resolution: {integrity: sha512-Ja6yvWrbis2QtN4ClAKreeUZPVYMARDYZl9LMEv1iQ1QdepB6wn0jTRxA9MftYmYa4DQ4k/DaSZpFPUfxl8giw==}
 
-  '@volixworks/editor-sdk@0.0.10':
-    resolution: {integrity: sha512-F8DoPqxtucJIeIrwnfChNotAhl9Kujpcg9UVL5J7WnWblUPhjSe+CjUxL0119kHCKLsdHQ5fU259NFbK3mjX0Q==}
+  '@volixworks/editor-sdk@0.0.11':
+    resolution: {integrity: sha512-j3l5w3pMxBOPWv3jLvt2Go9dFWAfxyVAeECwzO8sT1LXB1Q6foGKtJ6vFZrRUod49tTuU+rYWUm4hfvFOD+z6A==}
 
   '@vue/compiler-core@3.5.18':
     resolution: {integrity: sha512-3slwjQrrV1TO8MoXgy3aynDQ7lslj5UqDxuHnrzHtpON5CBinhWjJETciPngpin/T3OuW3tXUf86tEurusnztw==}
@@ -4070,7 +4070,7 @@ snapshots:
       path-browserify: 1.0.1
       vscode-uri: 3.1.0
 
-  '@volixworks/editor-sdk@0.0.10':
+  '@volixworks/editor-sdk@0.0.11':
     dependencies:
       '@types/express': 5.0.6
       zod: 3.25.76

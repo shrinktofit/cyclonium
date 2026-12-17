@@ -1,5 +1,11 @@
 # cc-extension-cyclo
 
+## 0.0.110
+
+### Patch Changes
+
+- Use the Logger API from version 0.0.11 of the Volix editor SDK.
+
 ## 0.0.109
 
 ### Patch Changes
