@@ -14,7 +14,7 @@ export function register(info: {
 
 function getContributions(): ExtensionContributions {
   return {
-    'asset-db': {
+    'volix.asset-db': {
       'script': assetDBContributionScript,
       'asset-handler': assetHandlers.map(({ register: handler, name, extnames }) => ({
         handler,
@@ -25,7 +25,7 @@ function getContributions(): ExtensionContributions {
         path: 'mount/assets',
       },
     },
-    'scene': {
+    'volix.scene': {
       script: sceneContributionScript,
     },
   };
