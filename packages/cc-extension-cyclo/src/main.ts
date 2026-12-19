@@ -1,4 +1,3 @@
-import { inspectorContribution } from './contributions/inspector/contribution.js';
 import { logger } from './logger.js';
 import { selfMetadata } from './self-info.js';
 
@@ -13,9 +12,6 @@ function activate() {
 
 export default {
   activate,
-  contributions: {
-    'volix.inspector': inspectorContribution,
-  },
   creator: {
     extensionName: 'cc-extension-cyclo',
     hookScript: './dist/hooks.cjs',
