@@ -1,5 +1,11 @@
 # cc-extension-cyclo
 
+## 0.0.111
+
+### Patch Changes
+
+- Use the full Asset DB and scene contribution point IDs with editor SDK 0.0.12. Remove the retired physics settings asset inspector.
+
 ## 0.0.110
 
 ### Patch Changes
