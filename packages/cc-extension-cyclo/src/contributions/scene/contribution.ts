@@ -17,7 +17,7 @@ export const methods = {
     applyDumpPatch(asset, dump, path);
   },
   'save-asset': async (uuid: string) => {
-    const assetInfo = await request<{ file: string } | undefined>('volix.asset-db', 'query-asset-info', uuid);
+    const assetInfo = await request<{ file: string } | undefined>('volix.asset-db', 'queryAssetInfo', uuid);
     if (!assetInfo) {
       logger.error(`Failed to query asset ${uuid} info`);
       return;
@@ -26,6 +26,6 @@ export const methods = {
     const asset = await loadAsset(uuid);
     const serialized = serialize(asset);
     await fs.writeFile(assetFile, serialized);
-    await request('volix.asset-db', 'refresh-asset', uuid);
+    await request('volix.asset-db', 'refreshAsset', uuid);
   },
 };
