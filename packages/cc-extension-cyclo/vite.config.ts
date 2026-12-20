@@ -1,7 +1,5 @@
 import { defineConfig } from 'vite';
 import { builtinModules } from 'node:module';
-import { join } from 'node:path';
-import { contributionModules } from '@cyclonium/cc-extension-utils/vite-plugins/contribution-modules';
 
 export default defineConfig({
   build: {
@@ -11,10 +9,12 @@ export default defineConfig({
     sourcemap: true,
     lib: {
       entry: {
-        main: './src/main.ts',
-        hooks: './src/hooks.ts',
+        'main': './src/main.ts',
+        'hooks': './src/hooks.ts',
+        'contributions/asset-db/register': './src/contributions/asset-db/register.ts',
+        'contributions/scene/contribution': './src/contributions/scene/contribution.ts',
       },
-      formats: ['cjs'],
+      formats: ['es'],
     },
     rollupOptions: {
       external: [
@@ -28,9 +28,4 @@ export default defineConfig({
       ],
     },
   },
-  plugins: [
-    contributionModules({
-      sourceRoot: join(import.meta.dirname, 'src'),
-    }),
-  ],
 });

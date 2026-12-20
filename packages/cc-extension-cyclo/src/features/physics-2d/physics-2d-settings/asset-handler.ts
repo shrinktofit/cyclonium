@@ -1,9 +1,9 @@
 import YAML from 'yaml';
-import { outputFile, readFile } from 'fs-extra';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { outputFile } from 'fs-extra';
 import { logger } from '../../../logger.js';
 import { defineAssetHandler } from '../../../contributions/asset-db/helper.js';
-import { resolve } from 'node:path';
-import { selfPackagePath } from '../../../self-info.js';
 
 export default defineAssetHandler({
   name: 'cyclo-physics-2d-settings',
@@ -13,7 +13,7 @@ export default defineAssetHandler({
   iconInfo: {
     default: {
       type: 'image',
-      value: resolve(selfPackagePath, 'public', 'icons', 'physics-2d-settings.png'),
+      value: fileURLToPath(import.meta.resolve('#public/icons/physics-2d-settings.png')),
     },
   },
 
