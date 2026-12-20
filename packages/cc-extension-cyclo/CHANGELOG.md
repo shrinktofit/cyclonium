@@ -1,5 +1,11 @@
 # cc-extension-cyclo
 
+## 0.0.113
+
+### Patch Changes
+
+- Declare resolved Asset DB and Scene script URLs and use native ES modules for the extension entry points.
+
 ## 0.0.112
 
 ### Patch Changes
