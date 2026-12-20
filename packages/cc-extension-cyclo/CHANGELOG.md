@@ -1,5 +1,11 @@
 # cc-extension-cyclo
 
+## 0.0.112
+
+### Patch Changes
+
+- Use the queryAssetInfo and refreshAsset exports from editor SDK 0.0.13 when saving scene assets.
+
 ## 0.0.111
 
 ### Patch Changes
