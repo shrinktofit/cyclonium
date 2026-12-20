@@ -6,7 +6,7 @@
     "url": "https://github.com/shrinktofit/cyclonium",
     "directory": "packages/cc-extension-cyclo"
   },
-  "version": "0.0.113",
+  "version": "0.0.114",
   "type": "module",
   "author": "Cyclo Team",
   "imports": {
@@ -36,7 +36,6 @@
     "vite": "catalog:"
   },
   "dependencies": {
-    "@cyclonium/cc-extension-utils": "workspace:^",
     "@volixworks/editor-sdk": "0.0.14",
     "fs-extra": "^11.3.0",
     "winston": "^3.17.0",

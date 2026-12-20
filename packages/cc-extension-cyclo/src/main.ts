@@ -1,5 +1,6 @@
 import { logger } from './logger.js';
 import { selfMetadata } from './self-info.js';
+import { assetHandlers } from './contributions/asset-db/asset-handlers.js';
 
 function activate() {
   logger.debug(`${selfMetadata.title} loaded`);
@@ -12,8 +13,20 @@ function activate() {
 
 export default {
   activate,
-  creator: {
-    extensionName: 'cc-extension-cyclo',
-    hookScript: import.meta.resolve('./hooks.js'),
+  contributions: {
+    'volix.asset-db': {
+      'script': import.meta.resolve('./contributions/asset-db/register.js'),
+      'asset-handler': assetHandlers.map(({ register: handler, name, extnames }) => ({
+        handler,
+        name,
+        extnames,
+      })),
+      'mount': {
+        path: 'mount/assets',
+      },
+    },
+    'volix.scene': {
+      script: import.meta.resolve('./contributions/scene/contribution.js'),
+    },
   },
 };

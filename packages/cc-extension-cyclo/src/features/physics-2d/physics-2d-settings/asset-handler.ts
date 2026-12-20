@@ -45,8 +45,6 @@ export default defineAssetHandler({
   importer: {
     version: '0.0.1',
 
-    migrations: [],
-
     before(): Promise<boolean> {
       logger.debug(`[CycloPhysics2DSettingsHandler] before`);
       return Promise.resolve(true);
