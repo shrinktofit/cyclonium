@@ -5,7 +5,7 @@
   "title": "cc-extension-cyclo",
   "author": "Cyclo Team",
   "editor": ">=3.8.5",
-  "main": "./dist/main.cjs",
+  "main": "./dist/main.js",
   "exm": {
     "registry": "http://exm.bluesquall.local/"
   }

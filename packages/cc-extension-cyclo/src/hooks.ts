@@ -1,8 +1,6 @@
 import { assetHandlers } from './contributions/asset-db/asset-handlers.js';
 import { logger } from './logger.js';
 import { mergeContributions } from '@cyclonium/cc-extension-utils/extension';
-import assetDBContributionScript from './contributions/asset-db/register.js?contribution-script';
-import sceneContributionScript from './contributions/scene/contribution.js?contribution-script';
 
 type ExtensionContributions = Record<`${string}.${string}`, unknown>;
 
@@ -17,7 +15,7 @@ export function register(info: {
 function getContributions(): ExtensionContributions {
   return {
     'volix.asset-db': {
-      'script': assetDBContributionScript,
+      'script': import.meta.resolve('./contributions/asset-db/register.js'),
       'asset-handler': assetHandlers.map(({ register: handler, name, extnames }) => ({
         handler,
         name,
@@ -28,7 +26,7 @@ function getContributions(): ExtensionContributions {
       },
     },
     'volix.scene': {
-      script: sceneContributionScript,
+      script: import.meta.resolve('./contributions/scene/contribution.js'),
     },
   };
 }

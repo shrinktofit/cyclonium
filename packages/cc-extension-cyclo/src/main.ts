@@ -14,6 +14,6 @@ export default {
   activate,
   creator: {
     extensionName: 'cc-extension-cyclo',
-    hookScript: './dist/hooks.cjs',
+    hookScript: import.meta.resolve('./hooks.js'),
   },
 };

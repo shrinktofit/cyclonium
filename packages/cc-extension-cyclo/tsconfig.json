@@ -9,8 +9,7 @@
     "outDir": "./dist",
     "sourceMap": true,
     "types": [
-      "@cyclonium/cc-extension-utils/types/vite-plugins/contribution-modules",
-      "sharp",
+      "node",
       "./node_modules/@cocos/creator-types/engine",
       "./node_modules/@cocos/creator-types/editor",
     ],

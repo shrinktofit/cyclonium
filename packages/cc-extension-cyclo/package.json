@@ -10,7 +10,8 @@
   "type": "module",
   "author": "Cyclo Team",
   "imports": {
-    "#volix.extension.json": "./volix.extension.json"
+    "#volix.extension.json": "./volix.extension.json",
+    "#public/*": "./public/*"
   },
   "files": [
     "volix.extension.json",
