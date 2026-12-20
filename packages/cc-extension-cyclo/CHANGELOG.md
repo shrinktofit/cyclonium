@@ -1,5 +1,11 @@
 # cc-extension-cyclo
 
+## 0.0.114
+
+### Patch Changes
+
+- Declare contributions in the extension entry without a Creator registration hook.
+
 ## 0.0.113
 
 ### Patch Changes

@@ -291,9 +291,6 @@ importers:
 
   packages/cc-extension-cyclo:
     dependencies:
-      '@cyclonium/cc-extension-utils':
-        specifier: workspace:^
-        version: link:../cc-extension-utils
       '@volixworks/editor-sdk':
         specifier: 0.0.14
         version: 0.0.14(supports-color@7.2.0)
